@@ -225,16 +225,19 @@ select.currency{background:var(--card);color:var(--text);border:1px solid var(--
    4/5 like Trending. */
 .colcard .imgwrap{aspect-ratio:1/1}
 .colcard.fighter-card .imgwrap{aspect-ratio:4/5}
-.colcard .imgwrap .pimg,.colcard .imgwrap .photo,.colcard .imgwrap .colcover-blank{height:100%}
+.colcard .imgwrap .pimg,.colcard .imgwrap .photo{height:100%}
 .colcard:not(.fighter-card) .imgwrap .pimg,.colcard:not(.fighter-card) .imgwrap .photo{aspect-ratio:1/1}
 /* Collection covers are black and white only. Product mockups and
    fighter cards keep their colour. */
 .colcard:not(.fighter-card) .imgwrap .pimg{filter:grayscale(1) contrast(1.05)}
-/* Blank collection cover: the owner supplies each collection its own
-   image later, so until then the cover area stays a clean empty 4/4
-   square box. Never fill it with a fighter or design picture. */
-.colcover-blank{display:block;width:100%;background:var(--card2);position:relative}
-.colcover-blank::after{content:"";position:absolute;inset:14px;border:1px dashed #3d3d3d}
+/* No collection cover yet (owner, 2026-12-19): until the owner
+   supplies each collection its own image, the card shows no image
+   area at all, no empty 4/4 square, so the site never looks
+   unfinished. It is a clean text card instead: category, name,
+   print count and the button. Never fill it with a fighter or
+   design picture. The moment a cover is set in the catalog, the
+   4/4 square cover box above comes back for that collection.
+   Text card styles live with the collection cards below. */
 .pcard .photo.back,.pcard .pimg.back,.colcard .photo.back,.colcard .pimg.back{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .2s}
 .pcard:hover .photo.back,.pcard:focus-within .photo.back,.pcard:hover .pimg.back,.pcard:focus-within .pimg.back,.colcard:hover .photo.back,.colcard:focus-within .photo.back,.colcard:hover .pimg.back,.colcard:focus-within .pimg.back{opacity:1}
 .tag-new{position:absolute;top:10px;left:10px;background:var(--red);color:#1a1a1a;font-family:'Archivo Black',sans-serif;font-size:11px;padding:5px 9px;z-index:2}
@@ -270,10 +273,26 @@ select.currency{background:var(--card);color:var(--text);border:1px solid var(--
 /* Carousels / grids */
 /* Trending rail: no visible sliding bar in any browser. Customers
    move it with the prev/next buttons beside the heading, or by
-   swiping / trackpad scrolling. The scroll itself stays. */
+   swiping / trackpad scrolling. The scroll itself stays.
+   Latest Collections uses the same rail (owner, 2026-12-19): only
+   six collections show at a time on desktop instead of every
+   collection in one long grid, and the prev/next buttons beside
+   the heading skip through the rest, exactly like Trending.
+   Narrower screens show fewer at a time so the cards stay
+   readable: four on small laptops and tablets, two on phones. */
 .rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
 .rail::-webkit-scrollbar{display:none;width:0;height:0}
 .rail>*{flex:0 0 min(300px,82vw);scroll-snap-align:start}
+.rail.latest-rail>*{flex-basis:calc((100% - 90px)/6)}
+.latest-rail .colcard-body{padding:14px}
+.latest-rail .colcard h3{font-size:19px}
+.latest-rail .colcard .btn{font-size:11px;padding-left:6px;padding-right:6px}
+@media(max-width:1200px){.rail.latest-rail>*{flex-basis:calc((100% - 54px)/4)}}
+@media(max-width:760px){
+  .rail.latest-rail>*{flex-basis:calc((100% - 12px)/2)}
+  .latest-rail .colcard-body{padding:12px}
+  .latest-rail .colcard h3{font-size:16px}
+}
 .rail-controls{display:flex;gap:16px;align-items:center;margin-left:auto}
 .rail-nav{display:flex;gap:8px}
 .rail-nav button{background:var(--card);border:1px solid var(--border);color:var(--text);width:48px;height:48px;font-size:19px;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:border-color .15s,color .15s,background .15s,opacity .15s}
@@ -364,6 +383,25 @@ select.currency{background:var(--card);color:var(--text);border:1px solid var(--
 .colcard h3{font-size:22px}
 .colcard .count{color:var(--dim);font-weight:700;font-size:13px;line-height:1.2;text-transform:uppercase;letter-spacing:.08em}
 .colcard .btn{margin-top:auto}
+/* Text-only collection card while its cover image is not made yet:
+   same dark card as the category cards, category line on top, then
+   the name, count and button. The title slot reserves two lines in
+   the Latest Collections rail and the phone two-column grid, where
+   long names wrap, so counts and buttons line up across the row. */
+.colcard.no-cover:hover{border-color:var(--red)}
+.colcard.no-cover .colcard-body{padding:22px 18px 18px;gap:10px}
+.colcard-cat{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;line-height:1.2}
+.colcard-cat::before{content:"";display:block;width:28px;height:3px;background:var(--red);margin-bottom:12px}
+.colcard.no-cover h3{font-size:26px;min-height:2.1em}
+.colcard.no-cover.is-soldout .colcard-body{padding-top:46px}
+.latest-rail .colcard.no-cover .colcard-body{padding:18px 14px 14px}
+.latest-rail .colcard.no-cover h3{font-size:20px}
+@media(max-width:760px){
+  .colcard.no-cover .colcard-body,.latest-rail .colcard.no-cover .colcard-body{padding:16px 12px 12px}
+  .colcard-cat{font-size:10px}
+  .colcard-cat::before{margin-bottom:10px}
+  .colcard.no-cover h3,.latest-rail .colcard.no-cover h3{font-size:16px;min-height:2.4em}
+}
 /* A fighter card is one whole-card link straight to that fighter's
    single design product page: just the cover and his name. */
 .colcard.fighter-card:hover{border-color:var(--red)}
@@ -1110,7 +1148,8 @@ body.modal-open{overflow:hidden}
    designs, but FRONT first when the full print is on the front,
    like Ave Maria.
    A collection cover is separate: each collection has its own
-   cover image in the catalog, blank until the owner supplies one.
+   cover image in the catalog. Until the owner supplies one, its
+   card shows no image area at all, just a clean text card.
    A design picture is never used as a collection cover.
    SIZE RULE (free hosting - keep the whole site as small as
    possible without losing visible quality): exactly ONE quality
@@ -1149,7 +1188,7 @@ var CATALOG = [
       /* cover: the collection's own cover image, supplied by the
          owner later as a 4/4 square picture, for example
          { src:"assets/...", alt:"...", width:840, height:840 }.
-         Null for now, so the cover area stays blank.
+         Null for now, so the card shows no image area at all.
          Never borrow a fighter or design picture for it. */
       { slug:"damage-control", name:"DAMAGE CONTROL", tagline:"", cover:null,
         fighters:[
@@ -1216,7 +1255,7 @@ var CATALOG = [
         ]}) ] },
       /* SPIDER-MAN (owner, 2026-12-19): second Screen Wave
          collection, prints held directly (no fighter cards).
-         Cover stays blank until the owner supplies his own
+         No cover image area until the owner supplies his own
          square image, same rule as DAMAGE CONTROL: never borrow a
          design picture for it. Great Responsibility is the
          first print, priced LKR 4,000 like every T-shirt for
@@ -2318,7 +2357,7 @@ function productCoverHTML(p,side,cls){
 /* Standing rule for EVERY design card on the site (Trending, shop,
    search, favorites, collection prints, fighter cards and anywhere
    else a design shows on a card; collection covers are not design
-   cards and stay blank until the owner supplies a cover image):
+   cards, which show no image area until a cover is supplied):
    the full print shows normally (the first picture in the
    catalog, usually the back, the front for Ave Maria) and the
    other side fades in while the mouse cursor is over the
@@ -2410,18 +2449,24 @@ function collectionCardHTML(cat,col,opts){
   var countHTML='<div class="count">'+prints.length+(prints.length===1?" print":" prints")+'</div>';
   /* The cover is the collection's own image (col.cover in the
      catalog), shown on Latest Collections, the category page and
-     search in a 4/4 square box. Until the owner supplies one it
-     stays a blank square box: never borrow a fighter or design
-     picture for it, so no single fighter stands in for the whole
-     collection. The card itself still does nothing; only
-     VIEW COLLECTION opens it. */
-  var coverHTML=(col.cover&&col.cover.src)
+     search in a 4/4 square box. Until the owner supplies one the
+     card carries no image area at all (owner, 2026-12-19: no empty
+     4/4 square, it made the site look unfinished), just the
+     category line, name, count and button. Never borrow a fighter
+     or design picture for it, so no single fighter stands in for
+     the whole collection. Setting col.cover brings the square
+     cover box back for that collection. The card itself still
+     does nothing; only VIEW COLLECTION opens it. */
+  var hasCover=!!(col.cover&&col.cover.src);
+  var coverHTML=hasCover
     ? '<span class="imgwrap">'+productImageHTML(col.cover,"")+'</span>'
-    : '<span class="imgwrap"><span class="colcover-blank" role="img" aria-label="'+esc(col.name)+' collection image coming soon"></span></span>';
-  return '<article class="colcard'+(allSold?" is-soldout":"")+'">'
+    : "";
+  return '<article class="colcard'+(hasCover?"":" no-cover")+(allSold?" is-soldout":"")+'">'
     +(allSold?'<span class="tag-sold">SOLD OUT</span>':"")
     +coverHTML
-    +'<div class="colcard-body"><h3>'+esc(col.name)+'</h3>'
+    +'<div class="colcard-body">'
+    +(hasCover?"":'<div class="colcard-cat">'+esc(cat.name)+'</div>')
+    +'<h3>'+esc(col.name)+'</h3>'
     +tagline+countHTML
     +'<a class="btn small" href="'+collectionURL(cat,col)+'">VIEW COLLECTION</a></div></article>';
 }
@@ -2522,9 +2567,11 @@ function renderHome(){
   +'</div></section>'
   /* Categories */
   +'<section class="section" id="shopByCategory" style="padding-top:10px"><div class="wrap"><div class="section-head"><h2>Shop by Category</h2></div><div class="grid cats">'+CATALOG.map(catCardHTML).join("")+'</div></div></section>'
-  /* Latest collections */
-  +'<section class="section" style="padding-top:10px"><div class="wrap"><div class="section-head"><h2>Latest Collections</h2><a class="viewall" href="#/shop">View All</a></div>'
-  +(cols.length?'<div class="grid cols">'+latest+'</div>':'<div class="empty-box">No collections here yet.</div>')
+  /* Latest collections: six show at a time in a rail, with the
+     same prev/next skip buttons as Trending Now (see the
+     latest-rail rules in the CSS). View All still opens the shop. */
+  +'<section class="section" style="padding-top:10px"><div class="wrap"><div class="section-head"><h2>Latest Collections</h2><div class="rail-controls"><div class="rail-nav"><button type="button" id="latestPrev" aria-label="Previous collections" aria-controls="latestRail" disabled>&#8592;</button><button type="button" id="latestNext" aria-label="Next collections" aria-controls="latestRail">&#8594;</button></div><a class="viewall" href="#/shop">View All</a></div></div>'
+  +(cols.length?'<div class="rail latest-rail" id="latestRail">'+latest+'</div>':'<div class="empty-box">No collections here yet.</div>')
   +'</div></section>'
   /* Get notified */
   +'<section class="strip"><div class="wrap section" style="padding:48px 20px"><h2 style="font-size:clamp(24px,3.4vw,36px);margin-bottom:10px">Get Notified</h2><p class="muted">New drops, restocks and limited prints, straight to your inbox.</p><div id="notifyMsg"></div><form class="inline" id="notifyForm" novalidate><div style="flex:1;min-width:240px"><label class="flabel" for="notifyEmail">Email address</label><input type="email" id="notifyEmail" placeholder="you@email.com" required></div><div style="align-self:flex-end"><button class="btn" type="submit">GET DROP ALERTS</button></div></form></div></section>'
@@ -2550,11 +2597,11 @@ function renderHome(){
   $("#heroNext").addEventListener("click",function(){go(slide+1);});
   $$("#heroDots button").forEach(function(d){d.addEventListener("click",function(){go(parseInt(d.getAttribute("data-slide"),10));});});
   var hero=$("#hero"); hero.addEventListener("mouseenter",function(){clearInterval(timer);}); hero.addEventListener("mouseleave",auto); auto();
-  /* Rail buttons (Trending Now and the community strip, the two
-     horizontal rails on home): each click slides exactly one card.
-     No visible sliding bar on either; swipe and trackpad scroll
-     still work, and the buttons grey out at each end. Latest
-     Collections and Best Sellers are grids, so they need none. */
+  /* Rail buttons (Trending Now, Latest Collections and the
+     community strip, the three horizontal rails on home): each
+     click slides exactly one card. No visible sliding bar on any
+     of them; swipe and trackpad scroll still work, and the
+     buttons grey out at each end. */
   var wireRail=function(rail,prev,next){
     if(!rail||!prev||!next)return;
     var step=function(){
@@ -2579,6 +2626,7 @@ function renderHome(){
     window.requestAnimationFrame(sync);
   };
   wireRail($("#trendRail"),$("#trendPrev"),$("#trendNext"));
+  wireRail($("#latestRail"),$("#latestPrev"),$("#latestNext"));
   wireRail($("#familyRail"),$("#familyPrev"),$("#familyNext"));
   wireEmailForm("notifyForm","notifyEmail","notifyMsg","You are on the list. Drop alerts will land in your inbox.");
 }
