@@ -859,17 +859,25 @@ body.modal-open{overflow:hidden}
 .size-type-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--red);padding-bottom:14px;margin-bottom:0}
 .size-type-head h2{font-size:clamp(24px,3.4vw,34px)}
 .size-type-head span{color:var(--muted);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
-.size-table{width:100%;border-collapse:collapse;margin-top:6px}
-.size-table th{background:var(--red);color:#e6e6e6;font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:12px;letter-spacing:.08em;text-align:left;padding:14px 16px}
-.size-table th.num,.size-table td.num{text-align:right}
-.size-table td{padding:14px 16px;border-bottom:1px solid var(--border);color:var(--text);font-weight:600;font-size:15px;vertical-align:middle}
+/* Fixed layout with equal column widths, so every column takes the
+   same share of the card and headers and values line up in neat
+   centered columns on desktop and phone alike. */
+.size-table{width:100%;border-collapse:collapse;margin-top:6px;table-layout:fixed}
+.size-table.cols-4 th{width:25%}
+.size-table.cols-5 th{width:20%}
+.size-table th{background:var(--red);color:#e6e6e6;font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:12px;letter-spacing:.08em;text-align:center;padding:14px 10px;vertical-align:middle;line-height:1.4;overflow-wrap:break-word}
+.size-table th.num,.size-table td.num{text-align:center}
+.size-table td{padding:14px 10px;border-bottom:1px solid var(--border);color:var(--text);font-weight:600;font-size:15px;vertical-align:middle;text-align:center;font-variant-numeric:tabular-nums}
 .size-table td.size-cell{font-family:'Archivo Black',sans-serif;font-size:16px;color:var(--text);white-space:nowrap}
 .size-table td .unit{color:var(--muted);font-size:12px;font-weight:700;margin-left:4px}
 .size-table tbody tr:last-child td{border-bottom:none}
 .size-table tbody tr:hover td{background:var(--card2)}
 .size-note{color:var(--muted);font-size:14px;margin:16px 0 0}
 .size-note strong{color:var(--text)}
-@media(max-width:560px){.size-type-card{padding:18px 14px}.size-table th,.size-table td{padding:11px 10px;font-size:13px}.size-table td.size-cell{font-size:14px}.size-table th{font-size:11px;letter-spacing:.04em}.size-table.cols-5 th,.size-table.cols-5 td{padding:10px 6px;font-size:12.5px}.size-table.cols-5 th{font-size:10px;letter-spacing:.02em;line-height:1.35}.size-table.cols-5 td .unit{display:none}}
+/* The .size-type-card prefix outranks the wider phone block below,
+   so these small header sizes actually apply and SHOULDER stays on
+   one line in its equal column. */
+@media(max-width:560px){.size-type-card{padding:18px 14px}.size-table th,.size-table td{padding:11px 10px;font-size:13px}.size-table td.size-cell{font-size:14px}.size-type-card .size-table th{font-size:9px;letter-spacing:.01em;padding:11px 3px}.size-table.cols-5 th,.size-table.cols-5 td{padding:10px 4px;font-size:12.5px}.size-type-card .size-table.cols-5 th{font-size:9px;letter-spacing:.01em;line-height:1.4;padding:10px 3px}.size-table.cols-5 td .unit{display:none}}
 
 /* Mobile-only helpers: hidden on desktop, shown by the mobile block below. */
 .hicon{display:none}
@@ -1598,7 +1606,7 @@ var TEXT_PAGES = {
 var SIZE_CHART = [
   { type:"REGULAR FIT", note:"Unisex fit, sizes S to 3XL", price:REGULAR_PRICE,
     foot:"All measurements in inches.",
-    columns:[{key:"length",label:"Length (L)"},{key:"width",label:"Width (W)"},{key:"shoulder",label:"Shoulder (Sho)"}],
+    columns:[{key:"length",label:"Length"},{key:"width",label:"Width"},{key:"shoulder",label:"Shoulder"}],
     rows:[
     {size:"S", length:"27", width:"20 ¼", shoulder:"15 ½"},
     {size:"M", length:"28", width:"21 ¼", shoulder:"16 ½"},
